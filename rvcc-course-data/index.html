@@ -54,6 +54,27 @@ body { margin: 0; background: var(--color-bg); }
 .rv-sources b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
 .rv-sources a { color: var(--color-ok); }
 .dash-skeleton:empty, .rw-chart.dash-skeleton, .rw-heat.dash-skeleton, .rw-multi.dash-skeleton { background: linear-gradient(90deg, #f1efe8 0%, #faf9f5 50%, #f1efe8 100%); background-size: 200% 100%; animation: rv-shimmer 1.4s infinite linear; border-radius: var(--cds-radius); }
+.rv-now { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--cds-gap-md); margin: var(--cds-gap-md) 0 var(--cds-gap-lg); font-family: var(--font-anthropic-sans); }
+.rv-now-card .rw-lbl { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.rv-now-card.dash-skeleton { min-height: 140px; }
+.rv-cart-status { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-title); margin: var(--cds-gap-xs) 0 var(--cds-gap-sm); }
+#now-carts { border-left: 5px solid var(--color-border-line); }
+#now-carts[data-state="carts"] { border-left-color: var(--color-ok); }
+#now-carts[data-state="carts"] .rv-cart-status { color: var(--color-ok); }
+#now-carts[data-state="stake"] { border-left-color: #2f6fa3; }
+#now-carts[data-state="stake"] .rv-cart-status { color: #2f6fa3; }
+#now-carts[data-state="walk"] { border-left-color: var(--color-warn); }
+#now-carts[data-state="walk"] .rv-cart-status { color: var(--color-warn); }
+#now-carts[data-state="closed"] { border-left-color: var(--color-bad); }
+#now-carts[data-state="closed"] .rv-cart-status { color: var(--color-bad); }
+#now-carts[data-state="stale"] .rv-cart-status, #now-carts[data-state="none"] .rv-cart-status { color: var(--color-fg-muted); }
+.rv-now-temp { margin: var(--cds-gap-xs) 0 var(--cds-gap-sm); }
+#now-temp { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-title); }
+.rv-now-sky { color: var(--color-fg-muted); font-size: var(--cds-font-size-body); margin-left: 6px; }
+.rv-kv { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; padding: 3px 0; border-bottom: 1px solid var(--color-border-line); }
+.rv-kv span { color: var(--color-fg-muted); }
+.rv-kv b { font-weight: var(--cds-font-weight-medium); text-align: right; }
+.rv-now-meta { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-sm); }
 @keyframes rv-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 
 .rw { font-family: var(--font-anthropic-sans); color: var(--color-fg); }
@@ -113,6 +134,20 @@ table.rw-table { width: 100%; border-collapse: collapse; font-size: var(--cds-fo
   <header class="rw-head" id="top">
     <h1>RVCC Course Data</h1>
     <p class="rv-stamp" id="data-stamp"></p>
+    <section class="rv-now" id="right-now" aria-label="Right now">
+      <div class="rw-card rv-now-card dash-skeleton" id="now-carts" data-state="none">
+        <div class="rw-lbl">Carts today</div>
+        <div class="rv-cart-status" id="cart-status">Checking</div>
+        <div id="cart-detail"></div>
+        <div class="rv-now-meta" id="cart-meta"></div>
+      </div>
+      <div class="rw-card rv-now-card dash-skeleton" id="now-wx">
+        <div class="rw-lbl">Current conditions</div>
+        <div class="rv-now-temp"><span id="now-temp">—</span> <span class="rv-now-sky" id="now-sky"></span></div>
+        <div id="now-wx-body"></div>
+        <div class="rv-now-meta" id="now-wx-time"></div>
+      </div>
+    </section>
     <p class="rw-take" id="takeaway">Last 7 days (<span class="dash-skeleton" data-source="week_summary" data-field="window">—</span>): <span class="dash-skeleton" data-source="week_summary" data-field="rain">—</span> in of rain against <span class="dash-skeleton" data-source="week_summary" data-field="et">—</span> in of estimated ET, average humidity <span class="dash-skeleton" data-source="week_summary" data-field="rh_avg">—</span>%, and <span class="dash-skeleton" data-source="week_summary" data-field="wet_hours">—</span> hours at 90% humidity or more.</p>
     <p class="rw-take" id="outlook">Next 7 days: <span class="dash-skeleton" data-source="outlook" data-field="qpf">—</span> in of rain forecast, frost possible on <span class="dash-skeleton" data-source="outlook" data-field="frost_days">—</span> mornings, and the longest spray window is <span class="dash-skeleton" data-source="outlook" data-field="best_spray">—</span>.</p>
   </header>
@@ -328,5 +363,6 @@ table.rw-table { width: 100%; border-collapse: collapse; font-size: var(--cds-fo
 <script src="js/charts.js"></script>
 <script src="js/relationships.js"></script>
 <script src="js/periods.js"></script>
+<script src="js/now.js"></script>
 </body>
 </html>

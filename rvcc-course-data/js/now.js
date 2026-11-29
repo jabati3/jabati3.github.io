@@ -103,6 +103,42 @@
     }
   }
 
+  // Latest GS3 day from the Deacon readings: course average of the greens measured that day.
+  function gs3() {
+    const box = el('now-gs3'), body = el('gs3-body'), sp = el('gs3-speed'), when = el('gs3-when');
+    const s = dash.data('deacon_greens');
+    if (s.status === 'error') { sp.textContent = '—'; when.textContent = 'Deacon readings could not be loaded.'; box.classList.remove('dash-skeleton'); return; }
+    if (s.status !== 'ok') return;
+    const n = (v) => (v === '' || v == null || isNaN(Number(v)) ? null : Number(v));
+    const rows = s.data.filter((r) => n(r.green_speed_in) != null);
+    if (!rows.length) { sp.textContent = '—'; when.textContent = 'No GS3 readings yet.'; box.classList.remove('dash-skeleton'); return; }
+    const last = rows.map((r) => String(r.date).slice(0, 10)).sort().pop();
+    const day = s.data.filter((r) => String(r.date).slice(0, 10) === last);
+    const avg = (k) => { const v = day.map((r) => n(r[k])).filter((x) => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+    const ftin = (inch) => { const i = Math.round(inch); return Math.floor(i / 12) + "'" + (i % 12) + '"'; };
+    const speed = avg('green_speed_in');
+    sp.textContent = ftin(speed);
+    body.replaceChildren();
+    const sm = avg('smoothness'), tr = avg('trueness'), fi = avg('firmness');
+    if (sm != null) line(body, 'Smoothness', sm.toFixed(2));
+    if (tr != null) line(body, 'Trueness', tr.toFixed(2));
+    if (fi != null) line(body, 'Firmness', fi.toFixed(3));
+    else {
+      const fr = s.data.filter((r) => n(r.firmness) != null).sort((a, b) => String(a.date).localeCompare(String(b.date))).pop();
+      if (fr) line(body, 'Firmness', n(fr.firmness).toFixed(3) + ' (' + new Date(String(fr.date).slice(0, 10) + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) + ')');
+    }
+    const sm2 = avg('soil_moisture_pct');
+    if (sm2 != null) line(body, 'Soil moisture', sm2.toFixed(1) + '%');
+    const greens = day.filter((r) => n(r.green_speed_in) != null).map((r) => Number(r.green)).sort((a, b) => a - b);
+    const days = Math.round((Date.parse(todayNY() + 'T12:00:00Z') - Date.parse(last + 'T12:00:00Z')) / 864e5);
+    const ago = days === 0 ? 'today' : days === 1 ? 'yesterday' : days + ' days ago';
+    const date = new Date(last + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
+    when.textContent = 'Read ' + date + ' (' + ago + ') on ' + (greens.length === 1 ? 'green ' : 'greens ') + greens.join(', ').replace(/, (\d+)$/, ' and $1') + (greens.length > 1 ? '; values are the average.' : '.');
+    box.dataset.stale = days > 14 ? 'yes' : 'no';
+    box.classList.remove('dash-skeleton');
+  }
+  dash.onData(gs3);
+
   function run() { conditions(); carts(); }
   document.addEventListener('DOMContentLoaded', run);
   setInterval(carts, 5 * 60 * 1000);

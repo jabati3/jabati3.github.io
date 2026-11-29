@@ -69,11 +69,12 @@ body { margin: 0; background: var(--color-bg); }
 #now-carts[data-state="closed"] .rv-cart-status { color: var(--color-bad); }
 #now-carts[data-state="stale"] .rv-cart-status, #now-carts[data-state="none"] .rv-cart-status { color: var(--color-fg-muted); }
 .rv-now-temp { margin: var(--cds-gap-xs) 0 var(--cds-gap-sm); }
-#now-temp { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-title); }
+#now-temp, #gs3-speed { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-title); }
 .rv-now-sky { color: var(--color-fg-muted); font-size: var(--cds-font-size-body); margin-left: 6px; }
 .rv-kv { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; padding: 3px 0; border-bottom: 1px solid var(--color-border-line); }
 .rv-kv span { color: var(--color-fg-muted); }
 .rv-kv b { font-weight: var(--cds-font-weight-medium); text-align: right; }
+#now-gs3[data-stale="yes"] #gs3-when { color: var(--color-warn); }
 .rv-now-meta { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-sm); }
 @keyframes rv-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 
@@ -140,6 +141,12 @@ table.rw-table { width: 100%; border-collapse: collapse; font-size: var(--cds-fo
         <div class="rv-cart-status" id="cart-status">Checking</div>
         <div id="cart-detail"></div>
         <div class="rv-now-meta" id="cart-meta"></div>
+      </div>
+      <div class="rw-card rv-now-card dash-skeleton" id="now-gs3">
+        <div class="rw-lbl">Latest GS3 readings</div>
+        <div class="rv-now-temp"><span id="gs3-speed">—</span> <span class="rv-now-sky" id="gs3-speed-lbl">green speed</span></div>
+        <div id="gs3-body"></div>
+        <div class="rv-now-meta" id="gs3-when"></div>
       </div>
       <div class="rw-card rv-now-card dash-skeleton" id="now-wx">
         <div class="rw-lbl">Current conditions</div>

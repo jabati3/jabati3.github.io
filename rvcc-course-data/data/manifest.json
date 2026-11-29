@@ -1,0 +1,13 @@
+{
+  "title": "RVCC Course Data",
+  "datasets": [
+    { "id": "deacon_greens", "file": "deacon_greens.csv", "format": "csv", "title": "Deacon green readings", "description": "Daily average per green from USGA Deacon: GS3 green speed (inches), smoothness, trueness, firmness, and USGA moisture meter soil moisture, temperature and salinity.", "updated": "2026-11-25" },
+    { "id": "deacon_ops", "file": "deacon_ops.csv", "format": "csv", "title": "Deacon maintenance log", "description": "Days with mow, roll, brush, groom, vertical mow or aeration logged on greens in Deacon, with how many greens each was logged on.", "updated": "2026-11-25" },
+    { "id": "deacon_station", "file": "deacon_station.csv", "format": "csv", "title": "Club weather station", "description": "Daily summary of the club's own weather station as recorded in Deacon: average and peak temperature, wind and humidity. Rain and ET from the station are not used.", "updated": "2026-11-25" },
+    { "id": "forecast", "file": "rvcc_forecast.csv", "format": "csv", "title": "7-day hourly forecast", "description": "National Weather Service hourly forecast for RVCC: temperature, dew point, humidity, wind, gusts, sky cover, rain chance and amount.", "updated": "2026-11-19" },
+    { "id": "humidity", "file": "rvcc_humidity_log.csv", "format": "csv", "title": "Hourly humidity summary", "description": "Daily averages from Somerset Airport's hourly readings: temperature, dew point, humidity, hours at 90% humidity or more, and wind.", "updated": "2026-11-29" },
+    { "id": "rain", "file": "rvcc_rain_log.csv", "format": "csv", "title": "Nearby rain gauges", "description": "Daily rain from the five CoCoRaHS volunteer gauges within 3.5 miles of RVCC, read about 7 AM and credited to the prior day.", "updated": "2026-11-29" },
+    { "id": "settings", "file": "rvcc_weather_settings.json", "format": "json", "title": "GDD reset date", "description": "The date the running GDD total starts from, set when a growth regulator is applied.", "updated": "2026-10-18" },
+    { "id": "stations", "file": "rvcc_weather_log.csv", "format": "csv", "title": "Airport temperatures", "description": "Daily high and low (plus wind, dew point and humidity) for Somerset, Morristown and Linden airports, from Weather Underground history pages.", "updated": "2026-11-29" }
+  ]
+}

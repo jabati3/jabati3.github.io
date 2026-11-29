@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>RVCC Course Data</title>
+<style>
+:root {
+  --font-anthropic-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-anthropic-serif: Georgia, "Times New Roman", serif;
+  --color-bg: #f7f6f1;
+  --color-panel: #ffffff;
+  --color-fg: #1e2420;
+  --color-fg-muted: #5d665f;
+  --color-border-line: #e3e0d6;
+  --color-warn: #b25a12;
+  --color-bad: #b3261e;
+  --color-ok: #2f6b45;
+  --series-1: #2f6b45;
+  --series-2: #2f6fa3;
+  --series-3: #c2861a;
+  --series-4: #a8432a;
+  --series-5: #7a5aa6;
+  --cds-chart-grid: #ecebe4;
+  --cds-chart-axis: #b8b4a8;
+  --cds-chart-reference: #8f8a7d;
+  --cds-chart-muted: #c9c5ba;
+  --cds-surface-popover: #ffffff;
+  --cds-border: #dcd8cc;
+  --cds-shadow-popover: 0 4px 14px rgba(0, 0, 0, 0.10);
+  --cds-text-secondary: #5d665f;
+  --cds-radius: 8px;
+  --cds-pad-xs: 4px;
+  --cds-pad-sm: 8px;
+  --cds-pad-lg: 18px;
+  --cds-gap-xs: 4px;
+  --cds-gap-sm: 8px;
+  --cds-gap-md: 14px;
+  --cds-gap-lg: 28px;
+  --cds-font-size-caption: 12px;
+  --cds-font-size-body: 15px;
+  --cds-font-size-heading: 16px;
+  --cds-font-size-title: 30px;
+  --cds-font-weight-medium: 600;
+  --cds-dur-slow: 300ms;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--color-bg); }
+.rv-page { max-width: 1240px; margin: 0 auto; padding: 28px 18px 48px; }
+.rv-stamp { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); }
+.rv-sources { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.6; margin: 0; padding-left: 1.1rem; }
+.rv-sources b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.rv-sources a { color: var(--color-ok); }
+.dash-skeleton:empty, .rw-chart.dash-skeleton, .rw-heat.dash-skeleton, .rw-multi.dash-skeleton { background: linear-gradient(90deg, #f1efe8 0%, #faf9f5 50%, #f1efe8 100%); background-size: 200% 100%; animation: rv-shimmer 1.4s infinite linear; border-radius: var(--cds-radius); }
+@keyframes rv-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+.rw { font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.rw-head h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-xs); }
+.rw-take { color: var(--color-fg-muted); font-size: var(--cds-font-size-body); margin: 0 0 var(--cds-gap-xs); line-height: 1.5; }
+.rw-take:last-of-type { margin-bottom: var(--cds-gap-lg); }
+.rw-take span { color: var(--color-fg); font-variant-numeric: tabular-nums; }
+.rw-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--cds-gap-md); margin-bottom: var(--cds-gap-md); }
+.rw-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.rw-tile .rw-lbl { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.rw-tile .rw-num { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: var(--cds-gap-xs) 0; }
+.rw-tile .rw-unit { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-left: 2px; }
+.rw-tile .rw-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.rw-num.rw-warn { color: var(--color-warn); }
+.rw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--cds-gap-md); margin-bottom: var(--cds-gap-md); }
+.rw-section { margin: var(--cds-gap-lg) 0 var(--cds-gap-sm); font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); }
+.rw-card h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; }
+.rw-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 var(--cds-gap-md); }
+.rw-chart { min-height: 240px; position: relative; }
+.rw-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-xs); }
+.rw-legend i, .rw-tip i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.rw-tip { position: absolute; display: none; pointer-events: none; z-index: 2; white-space: nowrap; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.rw-tip .rw-tip-h { color: var(--cds-text-secondary); margin-bottom: 2px; }
+.rw-scroll { max-height: 28rem; overflow: auto; }
+table.rw-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.rw-table th { text-align: right; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); border-bottom: 1px solid var(--color-border-line); padding: var(--cds-pad-xs); position: sticky; top: 0; background: var(--color-panel); white-space: nowrap; }
+.rw-table td { text-align: right; padding: var(--cds-pad-xs); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.rw-table th:first-child, .rw-table td:first-child, .rw-table th:last-child, .rw-table td:last-child { text-align: left; }
+.rw-table td.rw-flag { color: var(--color-warn); white-space: normal; min-width: 9rem; }
+.rw-method { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.6; margin: 0; padding-left: 1.1rem; }
+.rw-fail { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 240px; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.rw-fail::before { content: ""; width: .375rem; height: .375rem; border-radius: 50%; background: var(--color-bad); }
+.rw-table td.rw-green { color: var(--color-ok); }
+.rw-table td.rw-red { color: var(--color-bad); }
+.rw-controls { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); align-items: center; margin-bottom: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.rw-controls select { font: inherit; color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 4px 6px; max-width: 100%; }
+.rw-stat { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-xs); font-variant-numeric: tabular-nums; }
+.rw-stat b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.rw-multi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--cds-gap-md); }
+.rw-multi h3 { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); margin: 0 0 2px; }
+.rw-mini { position: relative; min-height: 150px; }
+.rw-heat { position: relative; overflow-x: auto; }
+.rw-controls input[type=number] { width: 4.5rem; font: inherit; color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 4px 6px; }
+.rw-controls input[type=date] { font: inherit; color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 3px 6px; }
+.rw-controls .rw-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.rw-controls .rw-tag { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+.rw-cmp th, .rw-cmp td { text-align: right; }
+.rw-cmp th:first-child, .rw-cmp td:first-child { text-align: left; }
+.rw-cmp td.rw-bar { width: 32%; min-width: 9rem; }
+.rw-cmp tr.rw-grp td { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); padding-top: var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
+.rw-sticky-periods { position: sticky; top: 0; z-index: 3; background: var(--color-bg); padding: var(--cds-pad-sm) 0; margin-bottom: var(--cds-gap-sm); border-bottom: 1px solid var(--color-border-line); }
+</style>
+</head>
+<body>
+<div class="rv-page">
+<div class="rw">
+  <header class="rw-head" id="top">
+    <h1>RVCC Course Data</h1>
+    <p class="rv-stamp" id="data-stamp"></p>
+    <p class="rw-take" id="takeaway">Last 7 days (<span class="dash-skeleton" data-source="week_summary" data-field="window">—</span>): <span class="dash-skeleton" data-source="week_summary" data-field="rain">—</span> in of rain against <span class="dash-skeleton" data-source="week_summary" data-field="et">—</span> in of estimated ET, average humidity <span class="dash-skeleton" data-source="week_summary" data-field="rh_avg">—</span>%, and <span class="dash-skeleton" data-source="week_summary" data-field="wet_hours">—</span> hours at 90% humidity or more.</p>
+    <p class="rw-take" id="outlook">Next 7 days: <span class="dash-skeleton" data-source="outlook" data-field="qpf">—</span> in of rain forecast, frost possible on <span class="dash-skeleton" data-source="outlook" data-field="frost_days">—</span> mornings, and the longest spray window is <span class="dash-skeleton" data-source="outlook" data-field="best_spray">—</span>.</p>
+  </header>
+
+  <section class="rw-tiles" id="tiles">
+    <div class="rw-card rw-tile" id="tile-rain"><div class="rw-lbl">Rain, last 7 days</div><div class="rw-num"><span class="dash-skeleton" data-source="week_summary" data-field="rain">—</span><span class="rw-unit">in</span></div><div class="rw-sub">Median of 5 nearby rain gauges</div></div>
+    <div class="rw-card rw-tile" id="tile-et"><div class="rw-lbl">Estimated ET, last 7 days</div><div class="rw-num"><span class="dash-skeleton" data-source="week_summary" data-field="et">—</span><span class="rw-unit">in</span></div><div class="rw-sub">Hargreaves temperature method</div></div>
+    <div class="rw-card rw-tile" id="tile-balance"><div class="rw-lbl">Rain minus ET, last 7 days</div><div class="rw-num" id="balance-num"><span class="dash-skeleton" data-source="week_summary" data-field="balance">—</span><span class="rw-unit">in</span></div><div class="rw-sub">Negative means a deficit</div></div>
+    <div class="rw-card rw-tile" id="tile-ds"><div class="rw-lbl">Dollar spot probability</div><div class="rw-num" id="ds-num"><span class="dash-skeleton" data-source="week_summary" data-field="ds_latest">—</span><span class="rw-unit">%</span></div><div class="rw-sub">Smith-Kerns model, as of <span class="dash-skeleton" data-source="week_summary" data-field="ds_date">—</span></div></div>
+    <div class="rw-card rw-tile" id="tile-wet"><div class="rw-lbl">Leaf wetness hours, last 7 days</div><div class="rw-num"><span class="dash-skeleton" data-source="week_summary" data-field="wet_hours">—</span><span class="rw-unit">hrs</span></div><div class="rw-sub">Hours at 90% humidity or more</div></div>
+    <div class="rw-card rw-tile" id="tile-gdd"><div class="rw-lbl">GDD base 32F since reset</div><div class="rw-num"><span class="dash-skeleton" data-source="week_summary" data-field="gdd_since_reset">—</span></div><div class="rw-sub">Reset date <span class="dash-skeleton" data-source="settings" data-field="gdd_reset_date" data-row="0">—</span></div></div>
+  </section>
+
+  <h2 class="rw-section" id="next-7">Next 7 days</h2>
+  <section class="rw-card" id="card-forecast" style="margin-bottom: var(--cds-gap-md);">
+    <h2>Forecast for the course</h2>
+    <p class="rw-note">National Weather Service hourly forecast for RVCC. Spray hours are daylight hours (7 AM to 6 PM) with wind 10 mph or less, gusts 15 or less, rain chance 20% or less and 40F to 85F.</p>
+    <div class="rw-scroll" style="max-height: none;">
+      <table class="rw-table" id="forecast-table">
+        <thead><tr>
+          <th>Day</th><th>High F</th><th>Low F</th><th>Rain chance</th><th>Rain in</th><th>Avg RH</th><th>Wet hrs</th><th>Max wind</th><th>Spray hrs</th><th>ET in</th><th>Dollar spot</th><th>Watch</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="rw-card" id="card-frost" style="margin-bottom: var(--cds-gap-md);">
+    <h2>Frost outlook, next 7 mornings</h2>
+    <p class="rw-note">Estimated turf low is the lowest forecast air temperature from 6 PM to 10 AM, lowered for clear skies and calm wind, when grass cools below the air. Likely: estimated turf low 31F or below. Possible: 32F to 34F. Slight: 35F to 37F. Clears is the first hour after 7 AM forecast at 40F or warmer.</p>
+    <div class="rw-scroll" style="max-height: none;">
+      <table class="rw-table" id="frost-table">
+        <thead><tr>
+          <th>Morning</th><th>Frost</th><th>Est. turf low F</th><th>Air low F</th><th>Coldest hour</th><th>Sky cover</th><th>Wind mph</th><th>Clears about</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="rw-grid">
+    <div class="rw-card" id="card-fc-temp">
+      <h2>Hourly temperature and dew point</h2>
+      <p class="rw-note">The dashed line is 32F. When the temperature meets the dew point overnight, expect heavy dew or frost.</p>
+      <div class="rw-chart dash-skeleton" id="chart-fc-temp"></div>
+    </div>
+    <div class="rw-card" id="card-fc-wind">
+      <h2>Hourly wind and rain chance</h2>
+      <p class="rw-note">The dashed line is 10 mph, the usual upper limit for spraying.</p>
+      <div class="rw-chart dash-skeleton" id="chart-fc-wind"></div>
+    </div>
+  </section>
+
+  <h2 class="rw-section" id="greens">Greens (from Deacon)</h2>
+  <section class="rw-tiles" id="green-tiles">
+    <div class="rw-card rw-tile" id="tile-gs"><div class="rw-lbl">Green speed, last reading day</div><div class="rw-num"><span class="dash-skeleton" data-source="greens_summary" data-field="speed_ft">—</span></div><div class="rw-sub"><span class="dash-skeleton" data-source="greens_summary" data-field="speed_date">—</span>, <span class="dash-skeleton" data-source="greens_summary" data-field="speed_greens">—</span> greens</div></div>
+    <div class="rw-card rw-tile" id="tile-firm"><div class="rw-lbl">Firmness, last reading day</div><div class="rw-num"><span class="dash-skeleton" data-source="greens_summary" data-field="firmness">—</span></div><div class="rw-sub">GS3 firmness</div></div>
+    <div class="rw-card rw-tile" id="tile-sm"><div class="rw-lbl">Soil moisture, last reading day</div><div class="rw-num"><span class="dash-skeleton" data-source="greens_summary" data-field="moisture">—</span><span class="rw-unit">%</span></div><div class="rw-sub"><span class="dash-skeleton" data-source="greens_summary" data-field="moisture_date">—</span>, <span class="dash-skeleton" data-source="greens_summary" data-field="moisture_greens">—</span> greens</div></div>
+    <div class="rw-card rw-tile" id="tile-st"><div class="rw-lbl">Soil temperature, last reading day</div><div class="rw-num"><span class="dash-skeleton" data-source="greens_summary" data-field="soil_temp">—</span><span class="rw-unit">F</span></div><div class="rw-sub">USGA moisture meter</div></div>
+    <div class="rw-card rw-tile" id="tile-ops"><div class="rw-lbl">Last mow and roll logged</div><div class="rw-num" style="font-size: var(--cds-font-size-heading);"><span class="dash-skeleton" data-source="greens_summary" data-field="last_mow">—</span></div><div class="rw-sub">Last roll <span class="dash-skeleton" data-source="greens_summary" data-field="last_roll">—</span></div></div>
+  </section>
+  <section class="rw-grid">
+    <div class="rw-card" id="card-gs">
+      <h2>Green speed by reading day</h2>
+      <p class="rw-note">Course average of the greens measured each day, in feet. The dashed lines are Deacon's target range (9 to 11.9 ft).</p>
+      <div class="rw-chart dash-skeleton" id="chart-gs"></div>
+    </div>
+    <div class="rw-card" id="card-soil">
+      <h2>Soil moisture and temperature</h2>
+      <p class="rw-note">Course average from the USGA moisture meter on each reading day.</p>
+      <div class="rw-chart dash-skeleton" id="chart-soil"></div>
+    </div>
+  </section>
+  <section class="rw-card" id="card-greens" style="margin-bottom: var(--cds-gap-md);">
+    <h2>Latest reading on each green</h2>
+    <p class="rw-note">Most recent GS3 and moisture meter readings per green, with the date taken. Readings older than 30 days are greyed out.</p>
+    <div class="rw-scroll">
+      <table class="rw-table" id="green-table">
+        <thead><tr>
+          <th>Green</th><th>GS3 date</th><th>Speed</th><th>Smoothness</th><th>Trueness</th><th>Firmness</th><th>Meter date</th><th>Moisture %</th><th>Soil temp F</th><th>Salinity</th><th>Note</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <h2 class="rw-section" id="compare">Compare time periods</h2>
+  <div class="rw-sticky-periods" id="period-bar">
+    <div class="rw-controls" style="margin: 0;">
+      <span class="rw-group"><span class="rw-tag" id="tag-a"></span><b style="color: var(--color-fg); font-weight: var(--cds-font-weight-medium);">Period A</b>
+        <select id="pa-mode" aria-label="Period A"><option value="last">Last</option><option value="custom">Custom dates</option></select>
+        <span id="pa-last"><input type="number" id="pa-days" min="1" max="365" value="20" aria-label="Number of days"> days</span>
+        <span id="pa-custom" hidden><input type="date" id="pa-from" aria-label="Period A from" min="2026-01-01" max="2099-12-31"> to <input type="date" id="pa-to" aria-label="Period A to" min="2026-01-01" max="2099-12-31"></span>
+      </span>
+      <span class="rw-group"><span class="rw-tag" id="tag-b"></span><b style="color: var(--color-fg); font-weight: var(--cds-font-weight-medium);">Period B</b>
+        <select id="pb-mode" aria-label="Period B"><option value="rest">Rest of the season before A</option><option value="prior">Same number of days just before A</option><option value="custom">Custom dates</option></select>
+        <span id="pb-custom" hidden><input type="date" id="pb-from" aria-label="Period B from" min="2026-01-01" max="2099-12-31"> to <input type="date" id="pb-to" aria-label="Period B to" min="2026-01-01" max="2099-12-31"></span>
+      </span>
+      <span id="period-desc" style="color: var(--color-fg-muted);"></span>
+    </div>
+  </div>
+  <section class="rw-card" id="card-compare" style="margin-bottom: var(--cds-gap-md);">
+    <h2>Period A against Period B</h2>
+    <p class="rw-note">Averages for each period. Green measures average every reading in the period; weather measures average each day. The bar shows the change from B to A as a percent of B. Rows with no readings in one of the periods are left blank.</p>
+    <div class="rw-scroll" style="max-height: none;" id="compare-table"></div>
+  </section>
+  <section class="rw-card" id="card-compare-greens" style="margin-bottom: var(--cds-gap-md);">
+    <h2>Each green, Period A against Period B</h2>
+    <p class="rw-note">Average per green in each period for the measure you pick. Greens with no readings in either period are left out.</p>
+    <div class="rw-controls"><label>Measure <select id="cg-metric" aria-label="Measure for the per-green comparison"></select></label></div>
+    <div class="rw-chart" id="chart-compare-greens" style="min-height: 260px;"></div>
+  </section>
+
+  <h2 class="rw-section" id="relationships">How the readings relate</h2>
+  <section class="rw-card" id="card-corr" style="margin-bottom: var(--cds-gap-md);">
+    <h2>Correlation between readings</h2>
+    <div class="rw-controls"><label>Dates <select id="rel-scope" aria-label="Dates used for relationships"><option value="all">Whole season</option><option value="a">Period A only</option><option value="b">Period B only</option></select></label></div>
+    <p class="rw-note">Each cell is the correlation (r) between two measures across every green and day where both were recorded: +1 means they rise together, -1 means one falls as the other rises, 0 means no straight-line link. Weather columns use the 3 days before each reading. Blank cells have fewer than 8 matching readings. Click a cell to plot that pair below.</p>
+    <div class="rw-heat dash-skeleton" id="chart-corr"></div>
+  </section>
+  <section class="rw-card" id="card-scatter" style="margin-bottom: var(--cds-gap-md);">
+    <h2>Compare any two measures</h2>
+    <p class="rw-note">Each dot is one green on one day. The line is the straight-line fit.</p>
+    <div class="rw-controls">
+      <label>Across <select id="sel-x" aria-label="Measure across"></select></label>
+      <label>Up <select id="sel-y" aria-label="Measure up"></select></label>
+      <label>Greens <select id="sel-g" aria-label="Greens to include"></select></label>
+      <label>Color by <select id="sel-c" aria-label="Color dots by"><option value="period">Period A or B</option><option value="none">Nothing</option></select></label>
+    </div>
+    <div class="rw-chart dash-skeleton" id="chart-scatter" style="min-height: 300px;"></div>
+    <div class="rw-stat" id="scatter-stat"></div>
+  </section>
+  <section class="rw-card" id="card-trends" style="margin-bottom: var(--cds-gap-md);">
+    <h2>Season trends</h2>
+    <p class="rw-note">Dots are individual greens; the line is the course average on each reading day. All panels share the same dates.</p>
+    <div class="rw-multi dash-skeleton" id="chart-trends"></div>
+  </section>
+
+  <h2 class="rw-section" id="past">Recent conditions (last 30 days)</h2>
+  <section class="rw-grid">
+    <div class="rw-card" id="card-temp">
+      <h2>Temperature at RVCC</h2>
+      <p class="rw-note">Daily high and low from Somerset Airport, with Morristown and Linden as backup.</p>
+      <div class="rw-chart dash-skeleton" id="chart-temp"></div>
+    </div>
+    <div class="rw-card" id="card-humidity">
+      <h2>Relative humidity</h2>
+      <p class="rw-note">Daily low, average and high from the club's own weather station in Deacon, with Somerset Airport as backup.</p>
+      <div class="rw-chart dash-skeleton" id="chart-humidity"></div>
+    </div>
+    <div class="rw-card" id="card-wet">
+      <h2>Leaf wetness hours</h2>
+      <p class="rw-note">Hours each day at 90% humidity or more, a stand-in for how long the leaf stays wet.</p>
+      <div class="rw-chart dash-skeleton" id="chart-wet"></div>
+    </div>
+    <div class="rw-card" id="card-ds">
+      <h2>Dollar spot probability</h2>
+      <p class="rw-note">Smith-Kerns model on 5-day average temperature and humidity. The dashed line is the 20% starting threshold from the University of Wisconsin.</p>
+      <div class="rw-chart dash-skeleton" id="chart-ds"></div>
+    </div>
+    <div class="rw-card" id="card-water">
+      <h2>Rain versus estimated ET</h2>
+      <p class="rw-note">Inches per day. When ET bars run ahead of rain, the turf is drawing down soil moisture.</p>
+      <div class="rw-chart dash-skeleton" id="chart-water"></div>
+    </div>
+    <div class="rw-card" id="card-stations">
+      <h2>Rain by gauge</h2>
+      <p class="rw-note">Bars are the median of the five CoCoRaHS gauges within 3.5 miles; dots are each gauge.</p>
+      <div class="rw-chart dash-skeleton" id="chart-stations"></div>
+    </div>
+    <div class="rw-card" id="card-gdd">
+      <h2>Growing degree days since reset</h2>
+      <p class="rw-note">Running total at base 32F, the base used in PGR timing models.</p>
+      <div class="rw-chart dash-skeleton" id="chart-gdd"></div>
+    </div>
+  </section>
+
+  <section class="rw-card" id="card-table" style="margin-bottom: var(--cds-gap-md);">
+    <h2>Daily detail</h2>
+    <p class="rw-note">Newest first. Scroll sideways for every column.</p>
+    <div class="rw-scroll">
+      <table class="rw-table" id="daily-table">
+        <thead><tr>
+          <th>Date</th><th>High F</th><th>Low F</th><th>Rain in</th><th>ET in</th><th>Rain minus ET</th><th>Min RH</th><th>Avg RH</th><th>Max RH</th><th>Avg dew pt</th><th>Wet hrs</th><th>Avg wind</th><th>Max gust</th><th>Dollar spot</th><th>GDD 32F</th><th>GDD since reset</th><th>Gauges</th><th>Watch</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="rw-card" id="card-method" style="margin-bottom: var(--cds-gap-md);">
+    <h2>How the numbers are made</h2>
+    <ul class="rw-method">
+      <li>Temperatures, humidity, dew point and wind for Somerset Airport (KSMQ), with Morristown (KMMU) and Linden (KLDJ) as backup for temperature, come from Weather Underground history pages. Averages and wet hours use the routine hourly readings.</li>
+      <li>Rain is the median of the five nearest CoCoRaHS volunteer gauges: Bridgewater 3.7 WSW (2.1 mi), Bridgewater 0.9 NE (2.5 mi), Manville (3.1 mi), Branchburg 2.0 NE (3.1 mi) and Bridgewater 3.4 NW (3.4 mi). Gauges are read around 7 AM and each reading is credited to the day before.</li>
+      <li>The forecast is the National Weather Service hourly forecast for the club's location.</li>
+      <li>ET is estimated from temperature alone (Hargreaves, FAO-56). Dollar spot uses the Smith-Kerns model and is shown only when the 5-day average temperature is between 50F and 95F; the forecast outlook blends recent days with forecast days.</li>
+      <li>Watch flags are common rules of thumb, not diagnoses: frost risk at a low of 34F or below; heat stress when the high is 85F or more and the low 70F or more; Pythium when high plus minimum humidity reaches 150 and the low is 65F or more; brown patch when the low is 60F or more with 10 or more wet hours; dollar spot at 20% or more.</li>
+      <li>Green speed, smoothness, trueness, firmness, soil moisture, soil temperature, salinity and mow and roll logs come from USGA Deacon. Humidity, wet hours and the dollar spot model use the club's own weather station in Deacon when it has a full day of readings. The station's rain gauge is not used.</li>
+      <li>Not included: measured solar radiation, and the station's ET reading, whose units look inconsistent.</li>
+    </ul>
+  </section>
+
+  <section class="rw-card" id="card-sources">
+    <h2>Data files</h2>
+    <p class="rw-note">Every number on this page is worked out from these files.</p>
+    <ul class="rv-sources" id="source-list"></ul>
+  </section>
+</div>
+</div>
+
+<script src="vendor/d3.min.js"></script>
+<script src="js/dash.js"></script>
+<script src="js/calcs.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/relationships.js"></script>
+<script src="js/periods.js"></script>
+</body>
+</html>

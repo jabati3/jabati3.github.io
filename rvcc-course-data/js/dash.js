@@ -66,6 +66,69 @@
     }));
     renderSources();
     fire();
+    // Then swap in the live National Weather Service forecast when the browser can reach it.
+    try {
+      const live = await liveForecast();
+      if (live && live.rows.length >= 24) {
+        const meta = Object.assign({}, sources.forecast && sources.forecast.meta, { live: true, issued: live.issued });
+        sources.forecast = { status: 'ok', data: live.rows, meta };
+        for (const k of Object.keys(cache)) delete cache[k];
+        renderSources();
+        fire();
+      }
+    } catch (e) {
+      console.warn('Live forecast not available, using the saved file', e);
+    }
+  }
+
+  // Hourly forecast for the club from api.weather.gov, in the same columns as rvcc_forecast.csv.
+  async function liveForecast() {
+    const get = async (url) => {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 12000);
+      try {
+        const r = await fetch(url, { headers: { Accept: 'application/geo+json' }, signal: ctl.signal });
+        if (!r.ok) throw new Error(r.status + ' ' + url);
+        return await r.json();
+      } finally { clearTimeout(t); }
+    };
+    const pt = await get('https://api.weather.gov/points/40.5797,-74.6335');
+    const grid = await get(pt.properties.forecastGridData);
+    const g = grid.properties;
+    const hourKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' });
+    const keyOf = (ms) => { const p = Object.fromEntries(hourKey.formatToParts(new Date(ms)).map((x) => [x.type, x.value])); return p.year + '-' + p.month + '-' + p.day + 'T' + p.hour + ':00'; };
+    const durH = (iso) => { const m = /P(?:(\d+)D)?(?:T(?:(\d+)H)?)?/.exec(iso) || []; return (+(m[1] || 0)) * 24 + (+(m[2] || 0)) || 1; };
+    const hours = {};
+    const spread = (layer, col, conv, split) => {
+      if (!layer || !layer.values) return;
+      for (const v of layer.values) {
+        if (v.value == null) continue;
+        const [start, dur] = v.validTime.split('/');
+        const n = durH(dur), t0 = Date.parse(start);
+        for (let i = 0; i < n; i++) {
+          const ms = t0 + i * 36e5;
+          const row = hours[ms] = hours[ms] || { ms };
+          row[col] = conv(split ? v.value / n : v.value);
+        }
+      }
+    };
+    const f = (c) => Math.round(c * 9 / 5 + 32), mph = (k) => Math.round(k / 1.609344), pct = (x) => Math.round(x);
+    spread(g.temperature, 'temp_f', f);
+    spread(g.dewpoint, 'dewpt_f', f);
+    spread(g.relativeHumidity, 'rh_pct', pct);
+    spread(g.windSpeed, 'wind_mph', mph);
+    spread(g.windGust, 'gust_mph', mph);
+    spread(g.skyCover, 'sky_pct', pct);
+    spread(g.probabilityOfPrecipitation, 'pop_pct', pct);
+    spread(g.quantitativePrecipitation, 'qpf_in', (mm) => Math.round(mm / 25.4 * 1000) / 1000, true);
+    const now = Date.now() - 36e5;
+    const cols = ['temp_f', 'dewpt_f', 'rh_pct', 'wind_mph', 'gust_mph', 'sky_pct', 'pop_pct', 'qpf_in'];
+    const rows = Object.values(hours).filter((r) => r.ms >= now && r.temp_f != null).sort((a, b) => a.ms - b.ms).slice(0, 168).map((r) => {
+      const o = { time: keyOf(r.ms) };
+      for (const c of cols) o[c] = r[c] == null ? '' : String(r[c]);
+      if (o.gust_mph !== '' && o.wind_mph !== '' && +o.gust_mph <= +o.wind_mph) o.gust_mph = '';
+      return o;
+    });
+    return { rows, issued: g.updateTime || grid.properties.validTimes };
   }
 
   function renderSources() {
@@ -79,11 +142,16 @@
     }
     if (!list) return;
     list.replaceChildren();
+    const fc = sources.forecast && sources.forecast.meta;
+    const issuedText = fc && fc.live && fc.issued ? new Date(fc.issued).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) : '';
+    const fcNote = document.getElementById('fc-issued');
+    if (fcNote) fcNote.textContent = issuedText ? 'Live forecast, issued ' + issuedText + '.' : (fc && fc.updated ? 'Saved forecast from ' + fmt(fc.updated) + '; the live forecast could not be reached.' : '');
     for (const d of manifest.datasets) {
       const li = document.createElement('li');
       const b = document.createElement('b'); b.textContent = d.title;
       const a = document.createElement('a'); a.href = 'data/' + d.file; a.textContent = d.file;
-      li.append(b, document.createTextNode('. ' + d.description + ' Updated ' + fmt(d.updated) + '. '), a);
+      const when = d.id === 'forecast' && issuedText ? ' Shown live from api.weather.gov, issued ' + issuedText + '; saved copy from ' + fmt(d.updated) + ': ' : ' Updated ' + fmt(d.updated) + '. ';
+      li.append(b, document.createTextNode('. ' + d.description + when), a);
       list.append(li);
     }
   }

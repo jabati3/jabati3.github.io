@@ -82,16 +82,18 @@
       st.textContent = status || 'Not posted yet';
       det.replaceChildren();
       if (stake) line(det, 'Where to drive', 'Follow the blue stakes on each hole');
-      if (v['starting at']) line(det, 'Starting at', cleanTime(v['starting at']));
-      if (v['then']) line(det, 'Then', v['then']);
-      if (v['note']) line(det, 'Note', v['note']);
+      const start = cleanTime(v['starting at']);
+      if (start) line(det, start === 'All day' ? 'When' : 'Starting at', start);
+      const then = v['then'] || '';
+      if (then && !/^no change$/i.test(then)) line(det, 'Then', then + (v['then at'] ? ' at ' + cleanTime(v['then at']) : ''));
+      if (v['note'] && !/^none$/i.test(v['note'])) line(det, 'Note', v['note']);
       const d = parseDate(v['date']);
       const fmt = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
       const who = v['posted by'] ? ' by ' + v['posted by'] : '';
       if (!status) meta.textContent = 'The pro shop or grounds crew posts the day’s cart status here.';
       else if (d === todayNY()) meta.textContent = 'Posted today' + who + '.';
       else if (d) { meta.textContent = 'Last posted ' + fmt(d) + who + '. Not updated yet today.'; box.dataset.state = 'stale'; }
-      else meta.textContent = 'Posted' + who + ' (no date given).';
+      else { meta.textContent = 'No date picked in the sheet, so this may not be today’s status.'; box.dataset.state = 'stale'; }
       box.classList.remove('dash-skeleton');
     } catch (e) {
       console.warn('Cart status not available', e);

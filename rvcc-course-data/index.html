@@ -76,6 +76,19 @@ body { margin: 0; background: var(--color-bg); }
 .rv-kv b { font-weight: var(--cds-font-weight-medium); text-align: right; }
 #now-gs3[data-stale="yes"] #gs3-when { color: var(--color-warn); }
 .rv-now-meta { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-sm); }
+.rv-crew { margin: calc(var(--cds-gap-lg) * 1.5) 0 var(--cds-gap-sm); padding-top: var(--cds-gap-lg); border-top: 2px solid var(--color-border-line); }
+.rv-crew-h { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 24px; margin: 0 0 var(--cds-gap-xs); }
+.rv-crew .rw-take:last-of-type { margin-bottom: var(--cds-gap-md); }
+.rv-week { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: var(--cds-gap-sm); font-family: var(--font-anthropic-sans); }
+.rv-day { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 10px 12px; }
+.rv-day .d { font-weight: var(--cds-font-weight-medium); font-size: 14px; }
+.rv-day .t { font-family: var(--font-anthropic-serif); font-size: 24px; margin: 4px 0; }
+.rv-day .t span { font-family: var(--font-anthropic-sans); font-size: 14px; color: var(--color-fg-muted); }
+.rv-day .s { font-size: 12px; color: var(--color-fg-muted); line-height: 1.5; }
+.rv-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 10px; margin-top: 4px; background: #e8f0f7; color: #2f6fa3; }
+.rv-tag.warn { background: #fbeee2; color: var(--color-warn); }
+.rv-day.best { border-color: var(--color-ok); box-shadow: inset 0 0 0 1px var(--color-ok); }
+.rv-golf .rw-num { font-size: 26px; }
 @keyframes rv-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 
 .rw { font-family: var(--font-anthropic-sans); color: var(--color-fg); }
@@ -155,9 +168,29 @@ table.rw-table { width: 100%; border-collapse: collapse; font-size: var(--cds-fo
         <div class="rv-now-meta" id="now-wx-time"></div>
       </div>
     </section>
+  </header>
+
+  <h2 class="rw-section" id="golf-today">Today on the course</h2>
+  <section class="rw-tiles rv-golf" id="golf-tiles">
+    <div class="rw-card rw-tile" id="g-today"><div class="rw-lbl">Today</div><div class="rw-num" id="g-today-num">—</div><div class="rw-sub" id="g-today-sub"></div></div>
+    <div class="rw-card rw-tile" id="g-wind"><div class="rw-lbl">Strongest wind today</div><div class="rw-num" id="g-wind-num">—</div><div class="rw-sub" id="g-wind-sub"></div></div>
+    <div class="rw-card rw-tile" id="g-rain"><div class="rw-lbl">Recent rain</div><div class="rw-num" id="g-rain-num">—</div><div class="rw-sub" id="g-rain-sub"></div></div>
+    <div class="rw-card rw-tile" id="g-frost"><div class="rw-lbl" id="g-frost-lbl">Frost</div><div class="rw-num" id="g-frost-num">—</div><div class="rw-sub" id="g-frost-sub"></div></div>
+    <div class="rw-card rw-tile" id="g-sun"><div class="rw-lbl">Daylight</div><div class="rw-num" id="g-sun-num">—</div><div class="rw-sub" id="g-sun-sub"></div></div>
+    <div class="rw-card rw-tile" id="g-best"><div class="rw-lbl">Best golf weather this week</div><div class="rw-num" id="g-best-num">—</div><div class="rw-sub" id="g-best-sub"></div></div>
+  </section>
+  <section class="rw-card" id="golf-week" style="margin-bottom: var(--cds-gap-md);">
+    <h2>Golf forecast, next 7 days</h2>
+    <p class="rw-note">Daytime highs and overnight lows from the National Weather Service, with the highest chance of rain and the strongest wind each day. A frost tag means a frost delay is possible that morning.</p>
+    <div class="rv-week" id="golf-week-days"></div>
+  </section>
+
+  <div class="rv-crew" id="crew">
+    <h2 class="rv-crew-h">Course data for the greens committee and grounds crew</h2>
+    <p class="rw-note">Turf and weather detail used to plan maintenance: water balance, disease risk, spray windows, frost, and the USGA Deacon readings.</p>
     <p class="rw-take" id="takeaway">Last 7 days (<span class="dash-skeleton" data-source="week_summary" data-field="window">—</span>): <span class="dash-skeleton" data-source="week_summary" data-field="rain">—</span> in of rain against <span class="dash-skeleton" data-source="week_summary" data-field="et">—</span> in of estimated ET, average humidity <span class="dash-skeleton" data-source="week_summary" data-field="rh_avg">—</span>%, and <span class="dash-skeleton" data-source="week_summary" data-field="wet_hours">—</span> hours at 90% humidity or more.</p>
     <p class="rw-take" id="outlook">Next 7 days: <span class="dash-skeleton" data-source="outlook" data-field="qpf">—</span> in of rain forecast, frost possible on <span class="dash-skeleton" data-source="outlook" data-field="frost_days">—</span> mornings, and the longest spray window is <span class="dash-skeleton" data-source="outlook" data-field="best_spray">—</span>.</p>
-  </header>
+  </div>
 
   <section class="rw-tiles" id="tiles">
     <div class="rw-card rw-tile" id="tile-rain"><div class="rw-lbl">Rain, last 7 days</div><div class="rw-num"><span class="dash-skeleton" data-source="week_summary" data-field="rain">—</span><span class="rw-unit">in</span></div><div class="rw-sub">Median of 5 nearby rain gauges</div></div>
@@ -168,7 +201,7 @@ table.rw-table { width: 100%; border-collapse: collapse; font-size: var(--cds-fo
     <div class="rw-card rw-tile" id="tile-gdd"><div class="rw-lbl">GDD base 32F since reset</div><div class="rw-num"><span class="dash-skeleton" data-source="week_summary" data-field="gdd_since_reset">—</span></div><div class="rw-sub">Reset date <span class="dash-skeleton" data-source="settings" data-field="gdd_reset_date" data-row="0">—</span></div></div>
   </section>
 
-  <h2 class="rw-section" id="next-7">Next 7 days</h2>
+  <h2 class="rw-section" id="next-7">Next 7 days for course care</h2>
   <section class="rw-card" id="card-forecast" style="margin-bottom: var(--cds-gap-md);">
     <h2>Forecast for the course</h2>
     <p class="rw-note">National Weather Service hourly forecast for RVCC. Spray hours are daylight hours (7 AM to 6 PM) with wind 10 mph or less, gusts 15 or less, rain chance 20% or less and 40F to 85F. <span id="fc-issued"></span></p>
@@ -371,5 +404,6 @@ table.rw-table { width: 100%; border-collapse: collapse; font-size: var(--cds-fo
 <script src="js/relationships.js"></script>
 <script src="js/periods.js"></script>
 <script src="js/now.js"></script>
+<script src="js/golfer.js"></script>
 </body>
 </html>

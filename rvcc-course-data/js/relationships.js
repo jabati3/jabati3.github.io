@@ -1,15 +1,27 @@
 (() => {
   const VARS = [
     ['speed_ft', 'Green speed (ft)', (v) => { const i = Math.round(v * 12); return Math.floor(i / 12) + "'" + (i % 12) + '"'; }],
-    ['firmness', 'Firmness', d3.format('.3f')], ['smoothness', 'Smoothness', d3.format('.2f')], ['trueness', 'Trueness', d3.format('.2f')],
+    ['firmness', 'Firmness', d3.format('.3f')], ['smoothness', 'Smoothness (lower is better)', d3.format('.2f')], ['trueness', 'Trueness (lower is better)', d3.format('.2f')],
     ['moisture', 'Soil moisture %', d3.format('.1f')], ['soil_temp', 'Soil temp F', d3.format('.0f')], ['salinity', 'Salinity', d3.format('.2f')],
     ['rain_3d', 'Rain, 3 days before (in)', d3.format('.2f')], ['rain_7d', 'Rain, 7 days before (in)', d3.format('.2f')],
     ['air_temp', 'Air temp, 3 days before (F)', d3.format('.0f')], ['rh', 'Humidity, 3 days before (%)', d3.format('.0f')],
     ['days_mow', 'Days since mow', d3.format('.0f')], ['days_roll', 'Days since roll', d3.format('.0f')],
   ];
   const LBL = Object.fromEntries(VARS.map((v) => [v[0], v[1]])), FMT = Object.fromEntries(VARS.map((v) => [v[0], v[2]]));
-  const SHORT = { speed_ft: 'Speed', firmness: 'Firmness', smoothness: 'Smooth', trueness: 'True', moisture: 'Moisture', soil_temp: 'Soil temp', salinity: 'Salinity', rain_3d: 'Rain 3d', rain_7d: 'Rain 7d', air_temp: 'Air temp', rh: 'Humidity', days_mow: 'Since mow', days_roll: 'Since roll' };
+  const SHORT = { speed_ft: 'Speed', firmness: 'Firmness', smoothness: 'Smooth ↓', trueness: 'True ↓', moisture: 'Moisture', soil_temp: 'Soil temp', salinity: 'Salinity', rain_3d: 'Rain 3d', rain_7d: 'Rain 7d', air_temp: 'Air temp', rh: 'Humidity', days_mow: 'Since mow', days_roll: 'Since roll' };
   const P = d3.utcParse('%Y-%m-%d'), F = d3.utcFormat('%b %-d');
+  // Smoothness and trueness are GS3 scores where lower is better, so a rise means a worse roll.
+  const LOWER_BETTER = { smoothness: ['rougher', 'smoother'], trueness: ['less true', 'truer'] };
+  const NAME = { speed_ft: 'green speed', firmness: 'firmness reading', smoothness: 'smoothness score', trueness: 'trueness score', moisture: 'soil moisture', soil_temp: 'soil temperature', salinity: 'salinity', rain_3d: 'rain in the 3 days before', rain_7d: 'rain in the 7 days before', air_temp: 'air temperature', rh: 'humidity', days_mow: 'days since mowing', days_roll: 'days since rolling' };
+  function plain(x, y, r) {
+    if (r == null || Math.abs(r) < 0.2) return 'Little or no link between ' + NAME[x] + ' and ' + NAME[y] + '.';
+    const up = r > 0;
+    let s = 'When ' + NAME[x] + ' is higher, the ' + NAME[y] + ' tends to be ' + (up ? 'higher' : 'lower');
+    if (LOWER_BETTER[x] && LOWER_BETTER[y]) s = 'Greens that roll ' + LOWER_BETTER[x][0] + ' also tend to roll ' + LOWER_BETTER[y][up ? 0 : 1];
+    else if (LOWER_BETTER[y]) s += ', so greens roll ' + LOWER_BETTER[y][up ? 0 : 1];
+    else if (LOWER_BETTER[x]) s = 'Greens that roll ' + LOWER_BETTER[x][0] + ' (higher ' + NAME[x] + ') tend to have ' + (up ? 'higher' : 'lower') + ' ' + NAME[y];
+    return s + '.';
+  }
   const isFail = (s) => s === 'error' || s === 'connect' || s === 'declined';
   const fit = (rows, x, y) => {
     const p = rows.filter((r) => r[x] != null && r[y] != null); const nn = p.length;
@@ -60,12 +72,13 @@
       g.append('rect').attr('x', 1).attr('y', 1).attr('width', cell - 2).attr('height', cell - 2).attr('rx', 3)
         .attr('fill', i === j ? 'var(--cds-chart-grid)' : ok ? color(f.r) : 'transparent').attr('stroke', ok || i === j ? 'none' : 'var(--cds-chart-grid)');
       if (ok) g.append('text').attr('x', cell / 2).attr('y', cell / 2).attr('dy', '0.32em').attr('text-anchor', 'middle').attr('font-size', 'var(--cds-font-size-caption)').attr('fill', 'var(--color-fg)').style('font-variant-numeric', 'tabular-nums').text(d3.format('.2f')(f.r).replace('0.', '.'));
-      if (i !== j) g.on('mousemove', (ev) => { const [mx, my] = d3.pointer(ev, box); tip(box, mx, my, LBL[a] + ' vs ' + LBL[b], ok ? ['r = ' + d3.format('.2f')(f.r), f.n + ' readings'] : ['Fewer than 8 readings (' + (f.n || 0) + ')']); })
+      if (i !== j) g.on('mousemove', (ev) => { const [mx, my] = d3.pointer(ev, box); tip(box, mx, my, LBL[a] + ' vs ' + LBL[b], ok ? ['r = ' + d3.format('.2f')(f.r) + ', ' + f.n + ' readings', plain(b, a, f.r)] : ['Fewer than 8 readings (' + (f.n || 0) + ')']); })
         .on('mouseleave', () => untip(box))
         .on('click', () => { if (!ok) return; selX.value = b; selY.value = a; drawScatter(lastRows); document.getElementById('card-scatter').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     }));
     const lg = document.createElement('div'); lg.className = 'rw-legend';
     [['-1, move opposite', color(-1)], ['0, no link', color(0)], ['+1, move together', color(1)]].forEach(([t, c]) => { const sp = document.createElement('span'); const i = document.createElement('i'); i.style.background = c; i.style.border = '1px solid var(--cds-chart-grid)'; sp.append(i, document.createTextNode(t)); lg.append(sp); });
+    const lb = document.createElement('span'); lb.textContent = '↓ lower is better: a positive r with Smooth or True means a rougher, less true roll'; lg.append(lb);
     box.append(lg);
   }
 
@@ -96,6 +109,7 @@
     if (f.r != null) { parts.push(['  |  r ', d3.format('.2f')(f.r) + ' (' + strength(f.r) + ', ' + (f.r >= 0 ? 'positive' : 'negative') + ')']); parts.push(['  |  Fit: each 1 unit across changes up by ', d3.format('+.3~f')(f.slope)]); }
     for (const [a, b] of parts) { stat.append(document.createTextNode(a)); const e = document.createElement('b'); e.textContent = b; stat.append(e); }
     const yl = document.createElement('div'); yl.className = 'rw-legend'; yl.textContent = 'Up: ' + LBL[y]; box.prepend(yl);
+    if (f.r != null) { const pl = document.createElement('div'); pl.style.marginTop = '4px'; pl.textContent = plain(x, y, f.r); stat.append(pl); }
     if (byP) {
       const lg = document.createElement('div'); lg.className = 'rw-legend';
       const fa = fit(pts.filter((r) => inP(r.date, pr.a)), x, y), fb = fit(pts.filter((r) => inP(r.date, pr.b)), x, y);

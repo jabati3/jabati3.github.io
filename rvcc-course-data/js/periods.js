@@ -2,7 +2,7 @@
   const P = d3.utcParse('%Y-%m-%d'), F = d3.utcFormat('%b %-d'), ISO = d3.utcFormat('%Y-%m-%d');
   const ft = (v) => { const i = Math.round(v * 12); return Math.floor(i / 12) + "'" + (i % 12) + '"'; };
   const G = [
-    ['speed_ft', 'Green speed', ft], ['firmness', 'Firmness', d3.format('.3f')], ['smoothness', 'Smoothness', d3.format('.2f')], ['trueness', 'Trueness', d3.format('.2f')],
+    ['speed_ft', 'Green speed', ft], ['firmness', 'Firmness', d3.format('.3f')], ['smoothness', 'Smoothness (lower is better)', d3.format('.2f')], ['trueness', 'Trueness (lower is better)', d3.format('.2f')],
     ['moisture', 'Soil moisture %', d3.format('.1f')], ['soil_temp', 'Soil temp F', d3.format('.1f')], ['salinity', 'Salinity', d3.format('.2f')],
   ];
   const Wx = [
@@ -64,7 +64,7 @@
     const wa = wd.data.filter((r) => inP(r.date, pr.a)), wb = wd.data.filter((r) => inP(r.date, pr.b));
     const rows = [];
     rows.push({ grp: 'Greens (Deacon readings)' });
-    for (const [k, l, f] of G) { const A = mean(ga, k), B = mean(gb, k); rows.push({ l, f, A, B, unit: 'readings' }); }
+    for (const [k, l, f] of G) { const A = mean(ga, k), B = mean(gb, k); rows.push({ k, l, f, A, B, unit: 'readings' }); }
     rows.push({ grp: 'Weather' });
     for (const [k, l, f] of Wx) {
       let A, B;
@@ -84,7 +84,9 @@
       if (r.grp) { tr.className = 'rw-grp'; const td = document.createElement('td'); td.colSpan = 6; td.textContent = r.grp; tr.append(td); continue; }
       const cells = [r.l, r.A.v == null ? '' : r.f(r.A.v), r.B.v == null ? '' : r.f(r.B.v),
         r.d == null ? '' : (r.l === 'Green speed' ? (r.d >= 0 ? '+' : '-') + Math.abs(r.d * 12).toFixed(1) + ' in' : d3.format('+.3~f')(r.d)), '', r.A.n + ' / ' + r.B.n + ' ' + r.unit];
-      cells.forEach((c, i) => { const td = document.createElement('td'); if (i === 4) { td.className = 'rw-bar'; td.title = r.p == null ? '' : d3.format('+.1f')(r.p) + '%'; const sp = document.createElement('div'); sp.style.display = 'flex'; sp.style.alignItems = 'center'; sp.style.gap = '6px'; const lab = document.createElement('span'); lab.style.minWidth = '3.2rem'; lab.style.textAlign = 'right'; lab.textContent = r.p == null || !isFinite(r.p) ? '' : d3.format('+.0f')(r.p) + '%'; const bx = document.createElement('div'); bx.style.flex = '1'; sp.append(lab, bx); td.append(sp); bar(bx, r.p, maxAbs); } else td.textContent = c; tr.append(td); });
+      const lowerBetter = r.k === 'smoothness' || r.k === 'trueness';
+      if (lowerBetter && r.d != null && r.d !== 0) cells[3] += r.d < 0 ? ' (better)' : ' (worse)';
+      cells.forEach((c, i) => { const td = document.createElement('td'); if (i === 3 && lowerBetter && r.d) td.style.color = r.d < 0 ? 'var(--color-ok)' : 'var(--color-warn)'; if (i === 4) { td.className = 'rw-bar'; td.title = r.p == null ? '' : d3.format('+.1f')(r.p) + '%'; const sp = document.createElement('div'); sp.style.display = 'flex'; sp.style.alignItems = 'center'; sp.style.gap = '6px'; const lab = document.createElement('span'); lab.style.minWidth = '3.2rem'; lab.style.textAlign = 'right'; lab.textContent = r.p == null || !isFinite(r.p) ? '' : d3.format('+.0f')(r.p) + '%'; const bx = document.createElement('div'); bx.style.flex = '1'; sp.append(lab, bx); td.append(sp); bar(bx, r.p, maxAbs); } else td.textContent = c; tr.append(td); });
     }
     box.append(t);
 

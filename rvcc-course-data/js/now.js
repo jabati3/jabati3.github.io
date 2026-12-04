@@ -122,8 +122,8 @@
     sp.textContent = ftin(speed);
     body.replaceChildren();
     const sm = avg('smoothness'), tr = avg('trueness'), fi = avg('firmness');
-    if (sm != null) line(body, 'Smoothness', sm.toFixed(2));
-    if (tr != null) line(body, 'Trueness', tr.toFixed(2));
+    if (sm != null) line(body, 'Smoothness (lower is better)', sm.toFixed(2));
+    if (tr != null) line(body, 'Trueness (lower is better)', tr.toFixed(2));
     if (fi != null) line(body, 'Firmness', fi.toFixed(3));
     else {
       const fr = s.data.filter((r) => n(r.firmness) != null).sort((a, b) => String(a.date).localeCompare(String(b.date))).pop();

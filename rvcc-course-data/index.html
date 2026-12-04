@@ -261,11 +261,11 @@ table.rw-table { width: 100%; border-collapse: collapse; font-size: var(--cds-fo
   </section>
   <section class="rw-card" id="card-greens" style="margin-bottom: var(--cds-gap-md);">
     <h2>Latest reading on each green</h2>
-    <p class="rw-note">Most recent GS3 and moisture meter readings per green, with the date taken. Readings older than 30 days are greyed out.</p>
+    <p class="rw-note">Most recent GS3 and moisture meter readings per green, with the date taken. For smoothness and trueness, lower numbers mean a smoother, truer roll. Readings older than 30 days are greyed out.</p>
     <div class="rw-scroll">
       <table class="rw-table" id="green-table">
         <thead><tr>
-          <th>Green</th><th>GS3 date</th><th>Speed</th><th>Smoothness</th><th>Trueness</th><th>Firmness</th><th>Meter date</th><th>Moisture %</th><th>Soil temp F</th><th>Salinity</th><th>Note</th>
+          <th>Green</th><th>GS3 date</th><th>Speed</th><th>Smoothness ↓</th><th>Trueness ↓</th><th>Firmness</th><th>Meter date</th><th>Moisture %</th><th>Soil temp F</th><th>Salinity</th><th>Note</th>
         </tr></thead>
         <tbody></tbody>
       </table>
@@ -289,7 +289,7 @@ table.rw-table { width: 100%; border-collapse: collapse; font-size: var(--cds-fo
   </div>
   <section class="rw-card" id="card-compare" style="margin-bottom: var(--cds-gap-md);">
     <h2>Period A against Period B</h2>
-    <p class="rw-note">Averages for each period. Green measures average every reading in the period; weather measures average each day. The bar shows the change from B to A as a percent of B. Rows with no readings in one of the periods are left blank.</p>
+    <p class="rw-note">Averages for each period. Green measures average every reading in the period; weather measures average each day. The bar shows the change from B to A as a percent of B. Rows with no readings in one of the periods are left blank. For smoothness and trueness, lower is better, so a drop is marked better.</p>
     <div class="rw-scroll" style="max-height: none;" id="compare-table"></div>
   </section>
   <section class="rw-card" id="card-compare-greens" style="margin-bottom: var(--cds-gap-md);">
@@ -303,7 +303,7 @@ table.rw-table { width: 100%; border-collapse: collapse; font-size: var(--cds-fo
   <section class="rw-card" id="card-corr" style="margin-bottom: var(--cds-gap-md);">
     <h2>Correlation between readings</h2>
     <div class="rw-controls"><label>Dates <select id="rel-scope" aria-label="Dates used for relationships"><option value="all">Whole season</option><option value="a">Period A only</option><option value="b">Period B only</option></select></label></div>
-    <p class="rw-note">Each cell is the correlation (r) between two measures across every green and day where both were recorded: +1 means they rise together, -1 means one falls as the other rises, 0 means no straight-line link. Weather columns use the 3 days before each reading. Blank cells have fewer than 8 matching readings. Click a cell to plot that pair below.</p>
+    <p class="rw-note">Each cell is the correlation (r) between two measures across every green and day where both were recorded: +1 means they rise together, -1 means one falls as the other rises, 0 means no straight-line link. Weather columns use the 3 days before each reading. Blank cells have fewer than 8 matching readings. Smoothness and trueness are scores where lower is better, so a positive r between rain and smoothness means greens roll rougher after rain. Hover a cell for the plain reading; click it to plot that pair below.</p>
     <div class="rw-heat dash-skeleton" id="chart-corr"></div>
   </section>
   <section class="rw-card" id="card-scatter" style="margin-bottom: var(--cds-gap-md);">

@@ -622,9 +622,12 @@ report_date,rain_date,station,station_name,distance_mi,precip_in,trace,source
 2026-11-23,2026-11-22,NJ-SM-5,Bridgewater Twp 3.4 NW,3.4,0,yes,cocorahs
 2026-11-23,2026-11-22,NJ-SM-68,Manville 0.6 W,3.1,0,yes,cocorahs
 2026-11-23,2026-11-22,NJ-SM-93,Bridgewater Twp 3.7 WSW,2.1,0.02,,cocorahs
+2026-11-24,2026-11-23,NJ-SM-5,Bridgewater Twp 3.4 NW,3.4,0.00,,cocorahs
 2026-11-24,2026-11-23,NJ-SM-68,Manville 0.6 W,3.1,0.00,,cocorahs
+2026-11-25,2026-11-24,NJ-SM-5,Bridgewater Twp 3.4 NW,3.4,0.00,,cocorahs
 2026-11-25,2026-11-24,NJ-SM-68,Manville 0.6 W,3.1,0.00,,cocorahs
 2026-11-26,2026-11-25,NJ-SM-107,Bridgewater Twp 0.9 NE,2.5,0.00,,cocorahs
+2026-11-26,2026-11-25,NJ-SM-5,Bridgewater Twp 3.4 NW,3.4,0.00,,cocorahs
 2026-11-26,2026-11-25,NJ-SM-68,Manville 0.6 W,3.1,0.00,,cocorahs
 2026-11-27,2026-11-26,NJ-SM-107,Bridgewater Twp 0.9 NE,2.5,1.41,,cocorahs
 2026-11-27,2026-11-26,NJ-SM-5,Bridgewater Twp 3.4 NW,3.4,2.04,,cocorahs
@@ -634,4 +637,40 @@ report_date,rain_date,station,station_name,distance_mi,precip_in,trace,source
 2026-11-28,2026-11-27,NJ-SM-5,Bridgewater Twp 3.4 NW,3.4,0.03,,cocorahs
 2026-11-28,2026-11-27,NJ-SM-68,Manville 0.6 W,3.1,0.02,,cocorahs
 2026-11-28,2026-11-27,NJ-SM-84,Branchburg Twp 2.0 NE,3.1,0.02,,cocorahs
+2026-11-29,2026-11-28,NJ-SM-5,Bridgewater Twp 3.4 NW,3.4,0.00,,cocorahs
 2026-11-29,2026-11-28,NJ-SM-68,Manville 0.6 W,3.1,0.00,,cocorahs
+2026-11-29,2026-11-28,NJ-SM-84,Branchburg Twp 2.0 NE,3.1,0.00,,cocorahs
+2026-11-30,2026-11-29,NJ-SM-5,Bridgewater Twp 3.4 NW,3.4,0.42,,cocorahs
+2026-11-30,2026-11-29,NJ-SM-68,Manville 0.6 W,3.1,0.38,,cocorahs
+2026-11-30,2026-11-29,NJ-SM-84,Branchburg Twp 2.0 NE,3.1,0.44,,cocorahs
+2026-11-30,2026-11-29,NJ-SM-93,Bridgewater Twp 3.7 WSW,2.1,0.44,,cocorahs
+2026-12-01,2026-11-30,NJ-SM-5,Bridgewater Twp 3.4 NW,3.4,0,yes,cocorahs
+2026-12-01,2026-11-30,NJ-SM-68,Manville 0.6 W,3.1,0.04,,cocorahs
+2026-12-02,2026-12-01,NJ-SM-5,Bridgewater Twp 3.4 NW,3.4,0.00,,cocorahs
+2026-12-02,2026-12-01,NJ-SM-68,Manville 0.6 W,3.1,0.00,,cocorahs
+2026-12-03,2026-12-02,NJ-SM-68,Manville 0.6 W,3.1,0.00,,cocorahs
+2026-12-04,2026-12-03,NJ-SM-68,Manville 0.6 W,3.1,0.00,,cocorahs
+2026-12-05,2026-12-04,NJ-SM-5,Bridgewater Twp 3.4 NW,3.4,0.46,,cocorahs
+2026-12-05,2026-12-04,NJ-SM-68,Manville 0.6 W,3.1,0.45,,cocorahs
+2026-12-05,2026-12-04,NJ-SM-84,Branchburg Twp 2.0 NE,3.1,0.41,,cocorahs
+2026-12-05,2026-12-04,NJ-SM-93,Bridgewater Twp 3.7 WSW,2.1,0.44,,cocorahs
+2026-12-06,2026-12-05,NJ-SM-68,Manville 0.6 W,3.1,0,yes,cocorahs
+2026-12-07,2026-12-06,NJ-SM-5,Bridgewater Twp 3.4 NW,3.4,0.64,,cocorahs
+2026-12-07,2026-12-06,NJ-SM-68,Manville 0.6 W,3.1,0.68,,cocorahs
+2026-12-07,2026-12-06,NJ-SM-84,Branchburg Twp 2.0 NE,3.1,0.69,,cocorahs
+2026-12-07,2026-12-06,NJ-SM-93,Bridgewater Twp 3.7 WSW,2.1,0.71,,cocorahs
+2026-12-08,2026-12-07,NJ-SM-5,Bridgewater Twp 3.4 NW,3.4,0.02,,cocorahs
+2026-12-08,2026-12-07,NJ-SM-68,Manville 0.6 W,3.1,0,yes,cocorahs
+2026-12-09,2026-12-08,NJ-SM-68,Manville 0.6 W,3.1,0.00,,cocorahs
+2026-12-10,2026-12-09,NJ-SM-68,Manville 0.6 W,3.1,0.00,,cocorahs
+2026-12-11,2026-12-10,NJ-SM-68,Manville 0.6 W,3.1,0,yes,cocorahs
+2026-12-12,2026-12-11,NJ-SM-68,Manville 0.6 W,3.1,0.00,,cocorahs
+2026-12-13,2026-12-12,NJ-SM-68,Manville 0.6 W,3.1,0.00,,cocorahs
+2026-12-14,2026-12-13,NJ-SM-68,Manville 0.6 W,3.1,0.00,,cocorahs
+2026-12-15,2026-12-14,NJ-SM-5,Bridgewater Twp 3.4 NW,3.4,1.28,,cocorahs
+2026-12-15,2026-12-14,NJ-SM-68,Manville 0.6 W,3.1,1.39,,cocorahs
+2026-12-15,2026-12-14,NJ-SM-84,Branchburg Twp 2.0 NE,3.1,1.42,,cocorahs
+2026-12-15,2026-12-14,NJ-SM-93,Bridgewater Twp 3.7 WSW,2.1,1.39,,cocorahs
+2026-12-16,2026-12-15,NJ-SM-5,Bridgewater Twp 3.4 NW,3.4,0.50,,cocorahs
+2026-12-16,2026-12-15,NJ-SM-68,Manville 0.6 W,3.1,0.40,,cocorahs
+2026-12-16,2026-12-15,NJ-SM-93,Bridgewater Twp 3.7 WSW,2.1,0.49,,cocorahs

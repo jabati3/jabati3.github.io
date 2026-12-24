@@ -684,3 +684,8 @@ report_date,rain_date,station,station_name,distance_mi,precip_in,trace,source
 2026-12-20,2026-12-19,NJ-SM-68,Manville 0.6 W,3.1,0.00,,cocorahs
 2026-12-21,2026-12-20,NJ-SM-68,Manville 0.6 W,3.1,0.00,,cocorahs
 2026-12-22,2026-12-21,NJ-SM-68,Manville 0.6 W,3.1,0.00,,cocorahs
+2026-12-23,2026-12-22,NJ-SM-68,Manville 0.6 W,3.1,0.00,,cocorahs
+2026-12-23,2026-12-22,NJ-SM-84,Branchburg Twp 2.0 NE,3.1,0,yes,cocorahs
+2026-12-24,2026-12-23,NJ-SM-5,Bridgewater Twp 3.4 NW,3.4,1.79,,cocorahs
+2026-12-24,2026-12-23,NJ-SM-68,Manville 0.6 W,3.1,1.42,,cocorahs
+2026-12-24,2026-12-23,NJ-SM-84,Branchburg Twp 2.0 NE,3.1,1.89,,cocorahs
